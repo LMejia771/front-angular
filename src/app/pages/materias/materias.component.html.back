@@ -1,0 +1,70 @@
+<div class="materias-master">
+    <header class="header">
+        <h1>Gestión de Materias</h1>
+        <p>Bienvenido, <strong>{{ currentUser?.name }}</strong></p>
+    </header>
+
+    <!-- BOTÓN NUEVA MATERIA -->
+    <div class="create-btn-container">
+        <button (click)="showForm = true" class="btn-create">
+            + Nueva Materia
+        </button>
+    </div>
+
+    <!-- FORMULARIO CREAR/EDITAR MATERIA -->
+    <div class="card form-card" *ngIf="showForm">
+        <h3>{{ isEditing ? 'Editar Materia' : 'Nueva Materia' }}</h3>
+        <form (ngSubmit)="saveSubject()">
+            <input [(ngModel)]="currentSubject.name" name="name" placeholder="Nombre de la materia" required
+                class="input" />
+            <textarea [(ngModel)]="currentSubject.description" name="description" placeholder="Descripción (opcional)"
+                class="input"></textarea>
+            <select [(ngModel)]="currentSubject.area" name="area" required class="input">
+                <option value="">Seleccionar Área</option>
+                <option value="Control">Control</option>
+                <option value="Sistemas">Sistemas</option>
+                <option value="Telecomunicaciones">Telecomunicaciones</option>
+            </select>
+            <select [(ngModel)]="currentSubject.semestre" name="semestre" class="input">
+                <option value="">Sin semestre específico</option>
+                <option value="1">Semestre 1</option>
+                <option value="2">Semestre 2</option>
+                <option value="3">Semestre 3</option>
+                <!-- Puedes cargar desde API -->
+            </select>
+            <div class="actions">
+                <button type="submit" class="btn-save">Guardar</button>
+                <button type="button" (click)="cancelForm()" class="btn-cancel">Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- LISTA DE MATERIAS -->
+    <div class="card">
+        <h3>Todas las Materias ({{ allSubjects.length }})</h3>
+        <table class="table" *ngIf="allSubjects.length > 0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Área</th>
+                    <th>Semestre</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let subject of allSubjects">
+                    <td><strong>{{ subject.name }}</strong></td>
+                    <td>{{ subject.description || 'Sin descripción' }}</td>
+                    <td>{{ subject.area }}</td>
+                    <td>{{ subject.semestre || 'General' }}</td>
+                    <td>
+                        <button (click)="editSubject(subject)" class="btn-edit">Editar</button>
+                        <button (click)="deleteSubject(subject.id)" class="btn-delete">Eliminar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p *ngIf="allSubjects.length === 0">No hay materias creadas aún.</p>
+    </div>
+</div>

@@ -1,0 +1,251 @@
+// Mantengo tus variables institucionales intactas
+$primary-green: #155724;
+$accent-green: #28a745;
+$bg-gradient: radial-gradient(circle, #1e5d3b 0%, #0d3d25 100%);
+
+.dashboard-container {
+    background: $bg-gradient !important;
+    color: white;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    padding-bottom: 3rem;
+}
+
+// Estilos del Header (Sin cambios para respetar tu diseño)
+.prof-header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem 4rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .user-block {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-align: right;
+
+        .avatar-wrapper img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 3px solid $accent-green;
+            object-fit: cover;
+            background: white;
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            margin: 0;
+            color: white;
+        }
+
+        .area-tag {
+            font-size: 0.85rem;
+            color: #9be9a8;
+            margin: 0;
+            font-weight: 600;
+        }
+    }
+}
+
+// --- MEJORA: Estilos de Pestañas (Nav) ---
+.prof-nav {
+    margin: 2rem 4rem;
+
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 12px;
+        padding: 0;
+    }
+
+    .nav-link {
+        color: white;
+        text-decoration: none;
+        padding: 0.6rem 1.4rem;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.1);
+        font-weight: 600;
+        transition: 0.3s;
+        cursor: pointer;
+        border: 1px solid transparent;
+
+        &:hover,
+        &.active {
+            background: $accent-green;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        &.tv-highlight {
+            border: 1px solid $accent-green;
+            background: rgba(40, 167, 69, 0.1);
+
+            &:hover {
+                background: $accent-green;
+            }
+        }
+    }
+}
+
+// Estilos de Secciones y Contenido
+.prof-content {
+    padding: 0 4rem;
+}
+
+.section-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    .section-title {
+        border-left: 5px solid $accent-green;
+        padding-left: 15px;
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+    }
+}
+
+// --- SECCIÓN DE ALUMNOS (Robustez Visual) ---
+.alumnos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alumno-row {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 12px 25px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: white;
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .alumno-meta {
+        display: flex;
+        align-items: center;
+
+        .mini-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 18px;
+            border: 2px solid $accent-green;
+            background: #eee;
+        }
+
+        .alumno-details {
+            display: flex;
+            flex-direction: column;
+
+            strong {
+                font-size: 1rem;
+                color: $primary-green;
+            }
+
+            span {
+                font-size: 0.8rem;
+                color: #666;
+            }
+        }
+    }
+
+    .alumno-status {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        .badge-semestre {
+            background: #e8f5e9;
+            color: $primary-green;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid rgba(40, 167, 69, 0.2);
+        }
+    }
+}
+
+// Reutilizo tus botones originales
+.btn-outline {
+    border: 1px solid $accent-green;
+    color: $accent-green;
+    background: transparent;
+    padding: 6px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+
+    &:hover {
+        background: $accent-green;
+        color: white;
+    }
+}
+
+// Estilos de Materias (Sin cambios)
+.materias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.materia-card {
+    background: white;
+    color: #333;
+    padding: 22px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+
+    &.active-card {
+        border-color: $accent-green;
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+}
+
+// Botón Logout
+.btn-logout {
+    background: rgba(231, 76, 60, 0.2);
+    border: 1px solid #e74c3c;
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        background: #e74c3c;
+    }
+}

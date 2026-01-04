@@ -1,0 +1,51 @@
+<div class="dashboard-tv">
+    <header class="tv-header" role="banner">
+        <h1 class="logo">T-Learning</h1>
+        <button class="btn btn-logout"
+            [attr.aria-label]="'Cerrar Sesión del usuario ' + (currentUser?.name || 'Invitado')" (click)="logout()">
+            Cerrar Sesión ({{ currentUser?.name || 'Invitado' }})
+        </button>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+        <h2 id="hero-title">MIS CLASES EN VIVO</h2>
+        <p class="hero-subtitle">Área de Enfoque: <strong>{{ currentUser?.area || 'Cargando...' }}</strong></p>
+
+        <button class="btn btn-explore" (click)="scrollToSubjects()" aria-controls="subjects-section">
+            Explorar Materias
+        </button>
+    </section>
+
+    <section class="subjects-section" id="subjects-section" aria-label="Listado de Materias Asignadas">
+        <h2 class="section-title">Tus Materias</h2>
+
+        <div class="subjects-grid">
+            <article *ngFor="let subject of getMateriasDelUsuario(); let i = index" class="subject-card" role="region"
+                [attr.aria-label]="'Materia: ' + subject.name" [class.focused]="i === selectedMateriaIndex">
+                <div class="card-background" [style.background-image]="getAreaBackground(subject.area)">
+                </div>
+
+                <div class="card-overlay">
+                    <h3 class="subject-title">{{ subject.name }}</h3>
+                    <p *ngIf="subject.description" class="subject-description">{{ subject.description }}</p>
+                    <p class="professor">Prof. **{{ subject.professor_name || 'Sin asignar' }}**</p>
+
+                    <div class="card-buttons">
+                        <button class="btn btn-live" (click)="goToStream(subject.stream_name)">
+                            <i class="fas fa-video"></i> Ver en Vivo
+                        </button>
+
+                        <button class="btn btn-recordings" (click)="goToRecordings(subject)">
+                            <i class="fas fa-file-video"></i> Última Grabación
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div *ngIf="getMateriasDelUsuario().length === 0" class="no-subjects" role="alert">
+            <p>No tienes materias asignadas para el área: {{ currentUser?.area }}</p>
+            <small>Sincronizando con el sistema central...</small>
+        </div>
+    </section>
+</div>

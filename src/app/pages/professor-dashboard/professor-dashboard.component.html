@@ -1,0 +1,143 @@
+<div class="dashboard-container">
+    <header class="prof-header">
+        <div class="header-content">
+            <h1>Panel del Profesor</h1>
+            <div class="user-block">
+                <div class="user-info">
+                    <div class="avatar-wrapper">
+                        <img [src]="storageUrl + user?.photo"
+                            (error)="$any($event.target).src = 'https://ui-avatars.com/api/?name=' + user?.name"
+                            style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; background: #ccc;"
+                            alt="Foto">
+                    </div>
+                    <div>
+                        <h1>{{ user?.name }}</h1>
+                        <p class="area-tag">Área Registro: {{ user?.area }} (Semestre {{ user?.semestre }})</p>
+                    </div>
+                </div>
+                <button (click)="authService.logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="prof-content">
+        <section class="section-card selection-manual" *ngIf="!materiaActiva">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Configuración de Clase Manual</h2>
+            <div class="filter-controls"
+                style="display: flex; gap: 15px; margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+                <div class="control-group">
+                    <label>Área:</label>
+                    <select [(ngModel)]="areaSeleccionada" (change)="onFiltroChange()" class="form-select">
+                        <option *ngFor="let a of areas" [value]="a">{{ a }}</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Semestre:</label>
+                    <select [(ngModel)]="semestreSeleccionado" (change)="onFiltroChange()" class="form-select">
+                        <option *ngFor="let s of [1,2,3,4,5,6,7,8,9,10]" [value]="s">Semestre {{ s }}</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <nav class="prof-nav">
+            <ul>
+                <li>
+                    <a (click)="tabActiva = 'Mis Materias'" class="nav-link"
+                        [class.active]="tabActiva === 'Mis Materias'" style="cursor:pointer">Mis Materias</a>
+                </li>
+                <li>
+                    <a (click)="tabActiva = 'Alumnos'" class="nav-link" [class.active]="tabActiva === 'Alumnos'"
+                        style="cursor:pointer">Alumnos</a>
+                </li>
+                <li><a class="nav-link">Documentos</a></li>
+                <li>
+                    <a (click)="irADashboardTV(materiaActiva)" class="nav-link tv-highlight" style="cursor:pointer">
+                        <i class="fas fa-tv"></i> Dashboard TV
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <section class="section-card" *ngIf="tabActiva === 'Mis Materias'">
+            <h2 class="section-title">
+                {{ (areaSeleccionada === user?.area) ? 'Mis Materias Asignadas' : 'Visualizando otras materias' }}
+            </h2>
+
+            <div class="materias-grid">
+                <div *ngFor="let materia of materiasAsignadas" class="materia-card"
+                    (click)="seleccionarMateria(materia)" [class.active-card]="materiaActiva?.id === materia.id">
+
+                    <div class="materia-header">
+                        <h3>{{ materia.name }}</h3>
+                        <span class="badge">Semestre {{ materia.semestre }}</span>
+                    </div>
+
+                    <p class="materia-desc" *ngIf="materia.description">{{ materia.description }}</p>
+
+                    <div class="materia-actions">
+                        <button (click)="iniciarClase(materia); $event.stopPropagation()" class="btn-primary"
+                            [disabled]="(materiaActiva && materiaActiva.id !== materia.id) || areaSeleccionada !== user?.area">
+                            <i class="fas"
+                                [ngClass]="materiaActiva?.id === materia.id ? 'fa-sync fa-spin' : 'fa-play'"></i>
+                            {{ materiaActiva?.id === materia.id ? 'Transmitiendo...' : 'Iniciar Clase' }}
+                        </button>
+                    </div>
+
+                    <div *ngIf="materiaActiva?.id === materia.id" class="live-panel">
+                        <div class="live-info">
+                            <span class="live-indicator">● EN VIVO</span>
+                            <span class="viewers"><i class="fas fa-users"></i> {{ estudiantesConectados }}</span>
+                        </div>
+                        <div class="stream-details">
+                            <code>Key: {{ materia.stream_name }}</code>
+                            <button (click)="copiarKey(materia.stream_name); $event.stopPropagation()" class="btn-icon">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <button (click)="terminarClase(); $event.stopPropagation()" class="btn-danger">
+                            Detener Transmisión
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="materiasAsignadas.length === 0" class="empty-state">
+                <i class="fas fa-book-open fa-2x"></i>
+                <p>No hay materias para: {{ areaSeleccionada }} (Semestre {{ semestreSeleccionado }})</p>
+            </div>
+        </section>
+
+        <section class="section-card alumnos-section" *ngIf="tabActiva === 'Alumnos'">
+            <h2 class="section-title">
+                {{ materiaActiva ? 'Alumnos de ' + materiaActiva.name : 'Lista de Alumnos: ' + areaSeleccionada + ' (Sem
+                ' + semestreSeleccionado + ')' }}
+            </h2>
+
+            <div class="alumnos-list">
+                <div *ngFor="let alumno of alumnosDelArea" class="alumno-row">
+                    <div class="alumno-meta">
+                        <img [src]="storageUrl + alumno.photo"
+                            (error)="$any($event.target).src = 'https://ui-avatars.com/api/?name=' + alumno.name"
+                            class="mini-avatar" />
+                        <div class="alumno-details">
+                            <strong>{{ alumno.name }}</strong>
+                            <span>{{ alumno.email }}</span>
+                        </div>
+                    </div>
+                    <div class="alumno-status">
+                        <span class="badge-semestre">Semestre {{ alumno.semestre }}</span>
+                        <button (click)="habilitarAlumno(alumno)" class="btn-outline">Habilitar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="alumnosDelArea.length === 0" class="empty-state">
+                <i class="fas fa-user-slash fa-2x"></i>
+                <p>No se encontraron alumnos en esta selección manual.</p>
+            </div>
+        </section>
+    </main>
+</div>

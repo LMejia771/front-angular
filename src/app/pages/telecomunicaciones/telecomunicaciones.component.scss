@@ -1,0 +1,229 @@
+/* 1. VARIABLES DE COLOR (Identidad Telecom) */
+$color-telecom: #7c2d12; // Naranja tierra/marrón
+$naranja-brillante: #ea580c; // Naranja para botones y detalles
+$fondo-oscuro-area: #2a0e07; // Fondo muy oscuro para el contenido
+$blanco: #ffffff;
+
+/* 2. CONTENEDOR PRINCIPAL */
+.area-container {
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. HEADER (Gradiente Telecom) */
+.area-header.telecom-theme {
+  padding: 2.5rem 4rem;
+  background: linear-gradient(90deg, #1a0a05 0%, $color-telecom 100%);
+  color: $blanco;
+
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .profile-photo-container {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    background: white;
+
+    .profile-photo-large {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .avatar-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #451a03;
+    font-weight: 800;
+  }
+}
+
+/* 4. ÁREA DE CONTENIDO (FONDO OSCURO) */
+.area-content {
+  flex-grow: 1;
+  background-color: $fondo-oscuro-area;
+  padding: 3rem 4rem;
+
+  .main-title-live {
+    color: $blanco;
+    font-size: 2rem;
+    font-weight: 700;
+    border-left: 5px solid $naranja-brillante;
+    padding-left: 15px;
+    text-transform: uppercase;
+  }
+}
+
+/* 5. TARJETAS (DIFUMINADO NARANJA) */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.live-card {
+  background: $blanco;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .card-image-wrapper {
+    height: 130px;
+    /* Difuminado de Telecomunicaciones */
+    background: linear-gradient(135deg, #7c2d12 0%, #9a3412 50%, #ea580c 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .live-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ef4444; // Rojo para el "EN VIVO"
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+    }
+  }
+
+  .card-info {
+    padding: 1.5rem;
+    text-align: center;
+
+    .card-subject {
+      color: #1a0a05;
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+/* 6. BOTONES DE ACCIÓN (DENTRO DE TARJETA) */
+.student-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-primary {
+    background-color: #22c55e; // Verde "Unirse ahora"
+    color: white;
+
+    &:hover {
+      background-color: #16a34a;
+    }
+  }
+
+  .btn-secondary {
+    background-color: #334155; // Gris oscuro "Grabaciones"
+    color: white;
+
+    &:hover {
+      background-color: #1e293b;
+    }
+  }
+}
+
+/* 7. BOTONES FLOTANTES (IGUAL A LA IMAGEN) */
+.floating-footer {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+
+  .btn-dashboard-tv {
+    background-color: #b91c1c; // Rojo intenso
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px; // Forma de píldora
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    text-transform: uppercase;
+
+    &:hover {
+      background-color: #991b1b;
+      transform: scale(1.05);
+    }
+  }
+
+  .btn-salir {
+    background-color: #1e293b; // Botón circular oscuro
+    color: white;
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    &:hover {
+      background-color: #0f172a;
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

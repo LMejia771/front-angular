@@ -1,0 +1,188 @@
+$color-primario: #1e3a8a; // Azul Sistemas
+$color-fondo: #0f172a;
+
+.area-container {
+  min-height: 100vh;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+.area-header.sistemas-theme {
+  padding: 2.5rem 4rem;
+  background: linear-gradient(90deg, #020617 0%, $color-primario 100%);
+  color: white;
+
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .profile-photo-container {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: white;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .profile-photo-large {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.area-content {
+  flex-grow: 1;
+  background-color: $color-fondo;
+  padding: 3rem 4rem;
+
+  .main-title-live {
+    color: white;
+    border-left: 5px solid #3b82f6;
+    padding-left: 15px;
+    text-transform: uppercase;
+  }
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.live-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+
+  .card-image-wrapper {
+    height: 120px;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    position: relative;
+
+    .live-indicator {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ef4444;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+  }
+
+  .card-info {
+    padding: 1.5rem;
+    text-align: center;
+
+    .card-subject {
+      color: #1e293b;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+  }
+}
+
+.student-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  button {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .btn-join-live {
+    background: #2563eb;
+    color: white;
+  }
+
+  .btn-recordings {
+    background: #334155;
+    color: white;
+  }
+}
+
+/* --- BOTONES FLOTANTES INFERIORES --- */
+.floating-footer {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1100; // Asegura que esté por encima de todo
+
+  .btn-dashboard-tv {
+    background-color: #b91c1c; // El rojo exacto de tu imagen
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px; // Forma de píldora alargada
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+
+    &:hover {
+      background-color: #991b1b;
+      transform: translateY(-2px);
+    }
+  }
+
+  .btn-salir {
+    background-color: #1e293b; // Azul muy oscuro/negro
+    color: #ffffff;
+    border: none;
+    width: 55px; // Tamaño circular
+    height: 55px;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #0f172a;
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Ajuste opcional para móviles */
+@media (max-width: 768px) {
+  .floating-footer {
+    bottom: 15px;
+    right: 15px;
+
+    .btn-dashboard-tv {
+      padding: 8px 15px;
+      font-size: 0.75rem;
+    }
+
+    .btn-salir {
+      width: 45px;
+      height: 45px;
+      font-size: 0.7rem;
+    }
+  }
+}

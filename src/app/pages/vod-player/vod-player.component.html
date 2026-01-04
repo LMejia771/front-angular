@@ -1,0 +1,23 @@
+<div class="vod-player-container">
+    <div class="vod-header">
+        <h1>{{ materiaName }}</h1>
+        <button (click)="auth.logout()" class="btn-logout">Cerrar Sesión</button>
+    </div>
+
+    <div class="video-wrapper">
+        <video id="vodVideo" controls controlsList="nodownload" (timeupdate)="onTimeUpdate($event)"
+            (loadedmetadata)="onLoadedMetadata($event)">
+            <source [src]="vodUrl" type="video/mp4">
+            Tu navegador no soporta video.
+        </video>
+
+        <div class="vod-controls">
+            <button (click)="skip(-10)">-10s</button>
+            <button (click)="skip(10)">+10s</button>
+            <button (click)="toggleFullscreen()">Pantalla Completa</button>
+            <div class="progress">
+                <span>{{ formatTime(currentTime) }} / {{ formatTime(duration) }}</span>
+            </div>
+        </div>
+    </div>
+</div>

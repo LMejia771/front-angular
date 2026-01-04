@@ -1,0 +1,74 @@
+<div class="login-wrapper">
+  <div class="logo-corner">
+    <img src="assets/images/logo.jpg" alt="Logo" class="logo-img" />
+  </div>
+
+  <div class="login-card">
+    <h1 class="title">Ingenieria Electronica</h1>
+    <h2 class="subtitle">T-LEARNIG</h2>
+
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+
+    <!-- FORMULARIO LOGIN -->
+    <form *ngIf="!showRegister && !showReset" (ngSubmit)="login()" #loginForm="ngForm">
+      <input [(ngModel)]="credentials.email" name="email" type="email" placeholder="Email" required class="input" />
+      <input [(ngModel)]="credentials.password" name="password" type="password" placeholder="Contraseña" required
+        class="input" />
+      <button type="submit" [disabled]="loading || !loginForm.valid" class="btn-primary">
+        {{ loading ? 'Iniciando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <!-- FORMULARIO REGISTRO (UN SOLO FORMULARIO) -->
+    <div *ngIf="showRegister">
+      <h3 class="form-title">Crear Cuenta</h3>
+      <form (ngSubmit)="register()" #registerForm="ngForm">
+        <input [(ngModel)]="registerData.name" name="name" type="text" placeholder="Nombre completo" required
+          class="input" />
+        <input [(ngModel)]="registerData.email" name="email" type="email" placeholder="Email" required class="input" />
+        <input [(ngModel)]="registerData.password" name="password" type="password" placeholder="Contraseña" required
+          minlength="8" class="input" />
+        <input [(ngModel)]="registerData.password_confirmation" name="password_confirmation" type="password"
+          placeholder="Confirmar contraseña" required class="input" />
+        <select [(ngModel)]="registerData.area" name="area" required class="input">
+          <option value="" disabled selected>Selecciona tu área</option>
+          <option value="Control">Control</option>
+          <option value="Sistemas">Sistemas</option>
+          <option value="Telecomunicaciones">Telecomunicaciones</option>
+        </select>
+
+        <!-- FOTO EN REGISTRO -->
+        <div class="photo-upload">
+          <label>Foto de Perfil (opcional)</label>
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+          <img *ngIf="photoPreview" [src]="photoPreview" class="photo-preview" />
+        </div>
+
+        <button type="submit" [disabled]="registerLoading || !registerForm.valid" class="btn-success">
+          {{ registerLoading ? 'Creando...' : 'Registrarme' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- FORMULARIO RECUPERAR CONTRASEÑA -->
+    <div *ngIf="showReset">
+      <h3 class="form-title">Recuperar Contraseña</h3>
+      <input [(ngModel)]="resetEmail" type="email" placeholder="Tu email" required class="input" />
+      <button (click)="sendResetLink()" [disabled]="resetLoading" class="btn-success">
+        {{ resetLoading ? 'Enviando...' : 'Enviar enlace' }}
+      </button>
+    </div>
+
+    <!-- ENLACES -->
+    <div class="links" *ngIf="!showRegister && !showReset">
+      <a (click)="showReset = true" class="link">¿Olvidaste tu contraseña?</a>
+      <a (click)="showRegister = true" class="link">Regístrate</a>
+    </div>
+
+    <div class="back-link" *ngIf="showRegister || showReset">
+      <a (click)="showRegister = false; showReset = false" class="link">← Volver al login</a>
+    </div>
+  </div>
+</div>

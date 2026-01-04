@@ -1,0 +1,270 @@
+/* ================================================= */
+/* 🌿 1. VARIABLES GLOBALES (Custom Properties) */
+/* ================================================= */
+
+:root {
+    /* Paleta de Colores Principal (Verdes) */
+    --color-primary: #198754;
+    --color-primary-dark: #0f5132;
+    --color-primary-light: #2d9d5a;
+
+    /* Colores Secundarios */
+    --color-hero-bg: #0d6efd;
+    --color-danger: #dc3545;
+    --color-danger-dark: #c82333;
+    --color-success: #28a745;
+    --color-success-dark: #218838;
+
+    /* Tipografía */
+    --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --color-text-light: white;
+
+    /* Sombras y Transiciones */
+    --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.5);
+    --shadow-inset: inset 0 0 10px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
+}
+
+/* ================================================= */
+/* 💻 DASHBOARD BASE & BACKGROUND */
+/* ================================================= */
+
+.dashboard-tv {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary), var(--color-primary-light));
+    min-height: 100vh;
+    color: var(--color-text-light);
+    font-family: var(--font-family-base);
+}
+
+/* ================================================= */
+/* 🧭 HEADER (CABECERA FIJA) */
+/* ================================================= */
+
+.tv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.btn-logout {
+    background: var(--color-danger);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ================================================= */
+/* 🦸 HERO SECTION */
+/* ================================================= */
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), var(--color-hero-bg);
+    padding: 120px 20px 120px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.hero h2 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+}
+
+.hero .hero-subtitle {
+    font-size: 2rem;
+    margin: 1.25rem 0 2.5rem 0;
+    opacity: 0.9;
+}
+
+/* ➡️ HERO BUTTON */
+.btn-explore {
+    background: var(--color-danger);
+    color: var(--color-text-light);
+    padding: 1rem 3.125rem;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    border: none;
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.5), var(--shadow-inset);
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-explore:hover {
+    background: var(--color-danger-dark);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(220, 53, 69, 0.6);
+}
+
+/* ================================================= */
+/* 📚 SUBJECTS SECTION (TARJETAS) */
+/* ================================================= */
+
+.subjects-section {
+    padding: 5rem 2.5rem;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 3.5rem;
+    text-shadow: var(--shadow-sm);
+    font-weight: 600;
+}
+
+/* GRID DE TARJETAS */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    padding: 0 1.25rem;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* 🃏 SUBJECT CARD */
+.subject-card {
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border 0.2s ease;
+}
+
+/* Efecto de focus (navegación por teclado) */
+/* 🃏 SUBJECT CARD - Actualizado para TV */
+.subject-card {
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    border: 5px solid transparent; // Espacio reservado para que no "salte" al seleccionarse
+}
+
+/* CAMBIO CLAVE: Clase .selected para navegación con flechas */
+.subject-card.selected {
+    border-color: #ffff00; // Amarillo brillante (Fácil de ver en TV)
+    transform: translateY(-20px) scale(1.05); // Se eleva y crece un poco
+    box-shadow: 0 0 40px rgba(255, 255, 0, 0.6); // Brillo exterior amarillo
+    z-index: 50;
+
+    .card-background {
+        filter: brightness(0.6); // Se aclara un poco el fondo al estar seleccionado
+    }
+
+    .subject-title {
+        color: #ffff00; // El título también puede brillar
+    }
+}
+
+.card-background {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.3);
+    transition: filter var(--transition-speed) ease;
+}
+
+.subject-card:hover .card-background,
+.subject-card.focused .card-background {
+    filter: brightness(0.45);
+}
+
+.card-overlay {
+    position: relative;
+    height: 100%;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.card-overlay .subject-title {
+    font-size: 2.25rem;
+    margin: 0 0 0.8rem 0;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+}
+
+.professor {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+}
+
+/* ⏯️ CARD BUTTONS (Asegura la visibilidad) */
+.card-buttons {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    z-index: 10;
+}
+
+.btn-live,
+.btn-recordings {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* PROPIEDADES RESTAURADAS PARA EL TAMAÑO */
+    padding: 1rem 1.5rem;
+    border-radius: 30px;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    min-width: 150px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* LIVE BUTTON (Verde) */
+.btn-live {
+    background: var(--color-success);
+    color: var(--color-text-light);
+}
+
+/* RECORDINGS BUTTON (Blanco/Claro) */
+.btn-recordings {
+    background: var(--color-text-light);
+    color: var(--color-primary);
+}
+
+/* Iconos de los botones */
+.btn-live i,
+.btn-recordings i {
+    margin-right: 8px;
+}
+
+.no-subjects {
+    text-align: center;
+    font-size: 2rem;
+    padding: 7.5rem;
+    opacity: 0.7;
+    font-style: italic;
+}

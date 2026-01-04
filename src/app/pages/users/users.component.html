@@ -1,0 +1,501 @@
+<div class="users-master">
+  <header class="users-header">
+    <div class="header-content">
+      <h1>Gestión de Usuarios por Área</h1>
+      <p class="welcome">Bienvenido(a), <strong>{{ currentUser?.name }}</strong> · {{ currentUser?.role }}</p>
+    </div>
+  </header>
+
+  <div class="area-tabs" *ngIf="isAdmin()">
+    <button [class.active]="selectedTab === 'control'" (click)="selectedTab = 'control'" class="tab-btn">
+      Área Control ({{ usersControl?.length || 0 }})
+    </button>
+    <button [class.active]="selectedTab === 'sistemas'" (click)="selectedTab = 'sistemas'" class="tab-btn">
+      Área Sistemas ({{ usersSistemas?.length || 0 }})
+    </button>
+    <button [class.active]="selectedTab === 'telecomunicaciones'" (click)="selectedTab = 'telecomunicaciones'"
+      class="tab-btn">
+      Área Telecomunicaciones ({{ usersTelecom?.length || 0 }})
+    </button>
+  </div>
+
+  <div class="create-btn-container" *ngIf="isAdmin()">
+    <button type="button" [routerLink]="['/materias']" class="btn-create">
+      Cargar Materias por Semestre
+    </button>
+  </div>
+
+  <div *ngIf="selectedTab === 'control'">
+    <h2>Área Control</h2>
+    <div class="card form-card">
+      <h3>Nuevo Alumno - Control</h3>
+      <form (ngSubmit)="createUser('Control')" #controlForm="ngForm">
+        <div class="grid">
+          <input [(ngModel)]="formControlData.name" name="name" placeholder="Nombre completo" required class="input" />
+          <input [(ngModel)]="formControlData.email" name="email" type="email" placeholder="Email" required
+            class="input" />
+          <input [(ngModel)]="formControlData.password" name="password" type="password" placeholder="Contraseña"
+            required minlength="8" class="input" />
+          <input [(ngModel)]="formControlData.password_confirmation" name="password_confirmation" type="password"
+            placeholder="Confirmar contraseña" required class="input" />
+        </div>
+
+        <div class="form-group">
+          <label>Semestre:</label>
+          <select [(ngModel)]="formControlData.semestre" name="semestre" class="input"
+            (change)="loadMateriasPorSemestre('control')">
+            <option value="">-- Seleccionar semestre (Opcional)--</option>
+            <option *ngFor="let semestre of getSemestresByArea('Control')" [value]="semestre.id">
+              {{ semestre.name || semestre.nombre}}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group" *ngIf="materiasSemestre && materiasSemestre.length > 0">
+          <label><strong>Selecciona las materias a inscribir (Manual):</strong></label>
+          <div class="materias-selection-list"
+            style="border: 1px solid #ddd; padding: 10px; border-radius: 5px; max-height: 200px; overflow-y: auto; background: #fdfdfd;">
+            <div *ngFor="let materia of materiasSemestre" class="materia-checkbox-item">
+              <label style="display: flex; align-items: center; cursor: pointer;">
+                <input type="checkbox" [value]="materia.id" [checked]="materiasSeleccionadas.includes(materia.id)"
+                  (change)="toggleMateriaUser(materia.id)">
+                <span style="margin-left: 8px;">{{ materia?.name || 'Cargando nombre...' }}</span>
+              </label>
+            </div>
+          </div>
+          <small class="text-muted">Seleccionadas: {{ materiasSeleccionadas.length }}</small>
+        </div>
+
+        <div class="photo-upload">
+          <label>Foto de Perfil (opcional)</label>
+          <input type="file" (change)="onFileSelected($event, 'control')" accept="image/*" />
+          <img *ngIf="photoPreviews.control" [src]="photoPreviews.control" class="photo-preview" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" [disabled]="!controlForm.valid || loading" class="btn-save">
+            {{ loading ? 'Creando...' : 'Crear en Control' }}
+          </button>
+          <button type="button" (click)="resetForm('control')" class="btn-cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Usuarios de Control ({{ usersControl?.length || 0 }})</h3>
+      <table class="users-table" *ngIf="usersControl && usersControl.length > 0">
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Área</th>
+            <th>Materias</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of usersControl">
+            <td class="photo-cell" style="vertical-align: middle; text-align: center;">
+              <div
+                style="width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid #007bff; display: inline-block;">
+                <img *ngIf="user.photo" [src]="'http://192.168.0.104:8000/storage/' + user.photo"
+                  style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+
+                <div *ngIf="!user.photo" class="avatar-placeholder" style="line-height: 50px;">
+                  {{ $any(user?.name).substring(0,2) | uppercase }}
+                </div>
+              </div>
+            </td>
+            <td>{{ user.id }}</td>
+            <td><strong>{{ user.name }}</strong></td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="badge" [class.admin]="user.role === 'admin'">
+                {{ user.role === 'admin' ? 'Administrador' : (user.role === 'professor' ? 'Profesor' : 'Alumno') }}
+              </span>
+            </td>
+            <td><span class="badge badge-area">{{ user.area || 'Sin área' }}</span></td>
+            <td>
+              <div class="subjects-container">
+                <span *ngFor="let materia of user.subjects" class="badge-subject">
+                  {{ materia.name }}
+                </span>
+                <span *ngIf="!user.subjects || user.subjects.length === 0" class="no-subjects">
+                  Sin materias
+                </span>
+              </div>
+            </td>
+            <td>
+              <button type="button" (click)="startEdit(user)" class="btn-edit">Editar</button>
+              <button type="button" (click)="deleteUser(user.id)" class="btn-delete">Eliminar</button>
+              <button type="button" (click)="openPasswordModal(user)" class="btn-password">Pass</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="!usersControl || usersControl.length === 0">No hay usuarios en esta área.</p>
+    </div>
+  </div>
+
+  <div *ngIf="selectedTab === 'sistemas'">
+    <h2>Área Sistemas</h2>
+    <div class="card form-card">
+      <h3>Nuevo Alumno - Sistemas</h3>
+      <form (ngSubmit)="createUser('Sistemas')" #sistemasForm="ngForm">
+        <div class="grid">
+          <input [(ngModel)]="formSistemasData.name" name="name" placeholder="Nombre completo" required class="input" />
+          <input [(ngModel)]="formSistemasData.email" name="email" type="email" placeholder="Email" required
+            class="input" />
+          <input [(ngModel)]="formSistemasData.password" name="password" type="password" placeholder="Contraseña"
+            required minlength="8" class="input" />
+          <input [(ngModel)]="formSistemasData.password_confirmation" name="password_confirmation" type="password"
+            placeholder="Confirmar contraseña" required class="input" />
+        </div>
+
+        <div class="form-group">
+          <label>Semestre:</label>
+          <select [(ngModel)]="formSistemasData.semestre" name="semestre" class="input"
+            (change)="loadMateriasPorSemestre('sistemas')">
+            <option value="">-- Seleccionar semestre (Opcional)--</option>
+            <option *ngFor="let semestre of getSemestresByArea('Sistemas')" [value]="semestre.id">
+              {{ semestre.name || semestre.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group" *ngIf="materiasSemestre && materiasSemestre.length > 0">
+          <label><strong>Selecciona las materias a inscribir (Manual):</strong></label>
+          <div class="materias-selection-list"
+            style="border: 1px solid #ddd; padding: 10px; border-radius: 5px; max-height: 200px; overflow-y: auto; background: #fdfdfd;">
+            <div *ngFor="let materia of materiasSemestre" class="materia-checkbox-item">
+              <label style="display: flex; align-items: center; cursor: pointer;">
+                <input type="checkbox" [value]="materia.id" [checked]="materiasSeleccionadas.includes(materia.id)"
+                  (change)="toggleMateriaUser(materia.id)">
+                <span style="margin-left: 8px;">{{ materia?.name || 'Cargando nombre...' }}</span>
+              </label>
+            </div>
+          </div>
+          <small class="text-muted">Seleccionadas: {{ materiasSeleccionadas.length }}</small>
+        </div>
+
+        <div class="photo-upload">
+          <label>Foto de Perfil (opcional)</label>
+          <input type="file" (change)="onFileSelected($event, 'sistemas')" accept="image/*" />
+          <img *ngIf="photoPreviews.sistemas" [src]="photoPreviews.sistemas" class="photo-preview" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" [disabled]="!sistemasForm.valid || loading" class="btn-save">
+            {{ loading ? 'Creando...' : 'Crear en Sistemas' }}
+          </button>
+          <button type="button" (click)="resetForm('sistemas')" class="btn-cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Usuarios de Sistemas ({{ usersSistemas?.length || 0 }})</h3>
+      <table class="users-table" *ngIf="usersSistemas && usersSistemas.length > 0">
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Área</th>
+            <th>Materias</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of usersSistemas">
+            <td class="photo-cell">
+              <div
+                style="width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid #007bff; display: inline-block;">
+                <img *ngIf="user.photo" [src]="'http://192.168.0.104:8000/storage/' + user.photo"
+                  style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                <div *ngIf="!user.photo" class="avatar-placeholder" style="line-height: 50px;">
+                  {{ $any(user?.name).substring(0,2) | uppercase }}
+                </div>
+              </div>
+            </td>
+            <td>{{ user.id }}</td>
+            <td><strong>{{ user.name }}</strong></td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="badge" [class.admin]="user.role === 'admin'">
+                {{ user.role === 'admin' ? 'Administrador' : (user.role === 'professor' ? 'Profesor' : 'Alumno') }}
+              </span>
+            </td>
+            <td><span class="badge badge-area">{{ user.area || 'Sin área' }}</span></td>
+            <td>
+              <div class="subjects-container">
+                <span *ngFor="let materia of user.subjects" class="badge-subject">
+                  {{ materia.name }}
+                </span>
+                <span *ngIf="!user.subjects || user.subjects.length === 0" class="no-subjects">
+                  Sin materias
+                </span>
+              </div>
+            </td>
+            <td>
+              <button type="button" (click)="startEdit(user)" class="btn-edit">Editar</button>
+              <button type="button" (click)="deleteUser(user.id)" class="btn-delete">Eliminar</button>
+              <button type="button" (click)="openPasswordModal(user)" class="btn-password">Pass</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="!usersSistemas || usersSistemas.length === 0">No hay usuarios en esta área.</p>
+    </div>
+  </div>
+
+  <div *ngIf="selectedTab === 'telecomunicaciones'">
+    <h2>Área Telecomunicaciones</h2>
+    <div class="card form-card">
+      <h3>Nuevo Alumno - Telecomunicaciones</h3>
+      <form (ngSubmit)="createUser('Telecomunicaciones')" #telecomForm="ngForm">
+        <div class="grid">
+          <input [(ngModel)]="formTelecomData.name" name="name" placeholder="Nombre completo" required class="input" />
+          <input [(ngModel)]="formTelecomData.email" name="email" type="email" placeholder="Email" required
+            class="input" />
+          <input [(ngModel)]="formTelecomData.password" name="password" type="password" placeholder="Contraseña"
+            required minlength="8" class="input" />
+          <input [(ngModel)]="formTelecomData.password_confirmation" name="password_confirmation" type="password"
+            placeholder="Confirmar contraseña" required class="input" />
+        </div>
+
+        <div class="form-group">
+          <label>Semestre:</label>
+          <select [(ngModel)]="formTelecomData.semestre" name="semestre" class="input"
+            (change)="loadMateriasPorSemestre('telecomunicaciones')">
+            <option value="">-- Seleccionar semestre (Opcional)--</option>
+            <option *ngFor="let semestre of getSemestresByArea('Telecomunicaciones')" [value]="semestre.id">
+              {{ semestre.name || semestre.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group" *ngIf="materiasSemestre && materiasSemestre.length > 0">
+          <label><strong>Selecciona las materias a inscribir (Manual):</strong></label>
+          <div class="materias-selection-list"
+            style="border: 1px solid #ddd; padding: 10px; border-radius: 5px; max-height: 200px; overflow-y: auto; background: #fdfdfd;">
+            <div *ngFor="let materia of materiasSemestre" class="materia-checkbox-item">
+              <label style="display: flex; align-items: center; cursor: pointer;">
+                <input type="checkbox" [value]="materia.id" [checked]="materiasSeleccionadas.includes(materia.id)"
+                  (change)="toggleMateriaUser(materia.id)">
+                <span style="margin-left: 8px;">{{ materia?.name || 'Cargando nombre...' }}</span>
+              </label>
+            </div>
+          </div>
+          <small class="text-muted">Seleccionadas: {{ materiasSeleccionadas.length }}</small>
+        </div>
+
+        <div class="photo-upload">
+          <label>Foto de Perfil (opcional)</label>
+          <input type="file" (change)="onFileSelected($event, 'telecomunicaciones')" accept="image/*" />
+          <img *ngIf="photoPreviews.telecomunicaciones" [src]="photoPreviews.telecomunicaciones"
+            class="photo-preview" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" [disabled]="!telecomForm.valid || loading" class="btn-save">
+            {{ loading ? 'Creando...' : 'Crear en Telecomunicaciones' }}
+          </button>
+          <button type="button" (click)="resetForm('telecomunicaciones')" class="btn-cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Usuarios de Telecomunicaciones ({{ usersTelecom?.length || 0 }})</h3>
+      <table class="users-table" *ngIf="usersTelecom && usersTelecom.length > 0">
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Área</th>
+            <th>Materias</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of usersTelecom">
+            <td class="photo-cell">
+              <div
+                style="width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid #007bff; display: inline-block;">
+                <img *ngIf="user.photo" [src]="'http://192.168.0.104:8000/storage/' + user.photo" class="user-photo"
+                  style="width: 100%; height: 100%; object-fit: cover;" />
+                <div *ngIf="!user.photo" class="avatar-placeholder" style="line-height: 50px;">{{
+                  $any(user?.name).substring(0, 2).toUpperCase() }}</div>
+              </div>
+            </td>
+            <td>{{ user.id }}</td>
+            <td><strong>{{ user.name }}</strong></td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="badge" [class.admin]="user.role === 'admin'">
+                {{ user.role === 'admin' ? 'Administrador' : (user.role === 'professor' ? 'Profesor' : 'Alumno') }}
+              </span>
+            </td>
+            <td><span class="badge badge-area">{{ user.area || 'Sin área' }}</span></td>
+            <td>
+              <div class="subjects-container">
+                <span *ngFor="let materia of user.subjects" class="badge-subject">
+                  {{ materia.name }}
+                </span>
+                <span *ngIf="!user.subjects || user.subjects.length === 0" class="no-subjects">
+                  Sin materias
+                </span>
+              </div>
+            </td>
+            <td>
+              <button type="button" (click)="startEdit(user)" class="btn-edit">Editar</button>
+              <button type="button" (click)="deleteUser(user.id)" class="btn-delete">Eliminar</button>
+              <button type="button" (click)="openPasswordModal(user)" class="btn-password">Pass</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="!usersTelecom || usersTelecom.length === 0">No hay usuarios en esta área.</p>
+    </div>
+  </div>
+
+  <div class="card form-card" *ngIf="isEditing">
+    <h3>Editar {{ editUser.role === 'admin' ? 'Administrador' : (editUser.role === 'professor' ? 'Profesor' : 'Alumno')
+      }}: {{ editUser.name }}</h3>
+
+    <form (ngSubmit)="updateUser()" #editForm="ngForm">
+      <div class="grid">
+        <input [(ngModel)]="editUser.name" name="name" class="input" placeholder="Nombre" required />
+        <input [(ngModel)]="editUser.email" name="email" type="email" class="input" placeholder="Email" required />
+        <input [(ngModel)]="editUser.password" name="password" type="password" class="input"
+          placeholder="Nueva Password" />
+        <input [(ngModel)]="editUser.password_confirmation" name="password_confirmation" type="password" class="input"
+          placeholder="Confirmar" />
+      </div>
+
+      <div class="grid" style="margin-top: 15px;">
+        <select [(ngModel)]="editUser.role" name="role" class="input" (change)="loadMateriasPorSemestre('edit')">
+          <option value="admin">Administrador</option>
+          <option value="user">Alumno</option>
+          <option value="professor">Profesor</option>
+        </select>
+
+        <select [(ngModel)]="editUser.area" name="area" class="input" (change)="loadMateriasPorSemestre('edit')">
+          <option value="Control">Control</option>
+          <option value="Sistemas">Sistemas</option>
+          <option value="Telecomunicaciones">Telecomunicaciones</option>
+        </select>
+      </div>
+
+      <div class="photo-upload" style="margin-top: 20px;">
+        <label><strong>Foto de Perfil:</strong></label>
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <div
+            style="width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 3px solid #007bff; background: #eee;">
+            <img
+              [src]="editPhotoPreview || (editUser.photo ? 'http://192.168.0.104:8000/storage/' + editUser.photo : 'assets/no-avatar.png')"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 5px;">
+            <input type="file" (change)="onFileSelected($event, 'edit')" accept="image/*" id="editFileInput"
+              style="display: none;" />
+            <button type="button" class="btn-password" (click)="triggerFileInput()"
+              style="background: #007bff; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer;">
+              Cambiar Foto
+            </button>
+            <small class="text-muted" *ngIf="selectedEditFile">Archivo listo: {{ selectedEditFile.name }}</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 15px;" *ngIf="editUser.role === 'user'">
+        <label>Semestre del Alumno:</label>
+        <select [(ngModel)]="editUser.semestre_id" name="editSemestre" class="input"
+          (change)="loadMateriasPorSemestre('edit')">
+          <option value="">-- Seleccionar Semestre --</option>
+          <option *ngFor="let semestre of semestres" [value]="semestre.id">
+            [{{ semestre.area }}] - {{ semestre.nombre || semestre.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label><strong>Materias a Dictar (por Semestre y Área):</strong></label>
+        <div class="materias-selection-list"
+          style="border: 1px solid #ccc; border-radius: 8px; max-height: 400px; overflow-y: auto; background: #fff; margin-top: 10px;">
+          <div *ngFor="let semestre of semestres">
+            <div
+              style="background: #007bff; padding: 6px 15px; font-weight: bold; font-size: 13px; color: #fff; border-bottom: 1px solid #ddd;">
+              {{ semestre.nombre || semestre.name }}
+            </div>
+            <div *ngFor="let areaName of ['Control', 'Sistemas', 'Telecomunicaciones']">
+              <ng-container *ngIf="hasMateriasInArea(semestre.subjects, areaName)">
+                <div
+                  style="background: #f8f9fa; padding: 4px 20px; font-size: 11px; font-weight: bold; color: #666; border-bottom: 1px solid #eee; text-transform: uppercase;">
+                  {{ areaName }}
+                </div>
+                <div *ngFor="let materia of semestre.subjects">
+                  <div *ngIf="materia.area === areaName || (!materia.area && semestre.area === areaName)"
+                    style="display: flex; align-items: center; padding: 8px 35px; border-bottom: 1px solid #f1f1f1;">
+                    <label style="display: flex; align-items: center; cursor: pointer; width: 100%; margin: 0;">
+                      <input type="checkbox" [checked]="materiasSeleccionadas.includes(materia.id)"
+                        (change)="toggleMateriaUser(materia.id)"
+                        style="width: 16px; height: 16px; accent-color: #28a745; cursor: pointer;">
+                      <span style="margin-left: 12px; font-size: 14px; color: #333;">{{ materia.name }}</span>
+                    </label>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="submit" class="btn-save"
+          style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px;">Guardar
+          Cambios</button>
+        <button type="button" (click)="isEditing = false" class="btn-cancel"
+          style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 4px;">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showPasswordModal">
+    <div class="modal-content">
+      <h3>Cambiar Contraseña</h3>
+      <form (ngSubmit)="changePassword()">
+        <input [(ngModel)]="passwordForm.password" name="password" type="password" placeholder="Nueva contraseña"
+          required minlength="8" class="input" />
+        <input [(ngModel)]="passwordForm.password_confirmation" name="password_confirmation" type="password"
+          placeholder="Confirmar contraseña" required class="input" />
+        <div class="actions">
+          <button type="submit" class="btn-save">Cambiar</button>
+          <button type="button" (click)="showPasswordModal = false" class="btn-cancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="pagination && pagination.total > 0">
+    <button type="button" (click)="goToPage(pagination.current_page - 1)" [disabled]="pagination.current_page === 1"
+      class="btn-page">← Anterior</button>
+    <button type="button" *ngFor="let page of getPageNumbers()" (click)="goToPage(+page)"
+      [class.active]="page === pagination.current_page" class="btn-page">
+      {{ page === '...' ? '...' : page }}
+    </button>
+    <button type="button" (click)="goToPage(pagination.current_page + 1)"
+      [disabled]="pagination.current_page === pagination.last_page" class="btn-page">Siguiente →</button>
+    <span class="page-info">Mostrando {{ pagination.from }} - {{ pagination.to }} de {{ pagination.total }}</span>
+  </div>
+</div>

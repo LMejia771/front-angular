@@ -1,0 +1,98 @@
+// Reutilizamos tus variables institucionales
+$primary-green: #155724;
+$accent-green: #28a745;
+$bg-gradient: radial-gradient(circle, #1e5d3b 0%, #0d3d25 100%);
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: $bg-gradient !important;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.register-card {
+    background: rgba(255, 255, 255, 0.98) !important;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 450px; // El login es más estético si es más angosto que el registro
+    backdrop-filter: blur(10px);
+    text-align: center;
+
+    h2 {
+        color: $primary-green;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+    }
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left; // Los labels e inputs se ven mejor alineados a la izquierda
+
+    .section-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: $primary-green;
+        font-size: 0.9rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px 18px;
+        border: 1px solid #dfe6e9;
+        border-radius: 12px;
+        font-size: 1rem;
+        background: #fdfdfd;
+        transition: all 0.3s ease;
+
+        &:focus {
+            outline: none;
+            border-color: $accent-green;
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1);
+        }
+    }
+}
+
+.btn-register {
+    width: 100%;
+    padding: 16px;
+    background: $accent-green;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover:not(:disabled) {
+        background: $primary-green;
+        transform: translateY(-2px);
+    }
+
+    &:disabled {
+        background: #a0aec0;
+        cursor: not-allowed;
+    }
+}
+
+.error-msg {
+    color: #dc3545;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+}

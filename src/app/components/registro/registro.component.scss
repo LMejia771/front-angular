@@ -1,0 +1,267 @@
+/* Contenedor Principal de Administración */
+.admin-panel {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #3498db;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+
+    h2 {
+        font-size: 1.5rem;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    p {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        margin-bottom: 25px;
+    }
+}
+
+/* Grupos de Formulario */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+
+    .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+            font-weight: 600;
+            color: #34495e;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input,
+        select {
+            padding: 12px 15px;
+            border: 2px solid #edf2f7;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+
+            &:focus {
+                outline: none;
+                border-color: #3498db;
+                background-color: #fff;
+                box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            }
+        }
+    }
+}
+
+/* Grilla de Materias */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+
+    .subject-input-wrapper {
+        position: relative;
+
+        input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+
+            &:focus {
+                border-color: #3498db;
+                outline: none;
+            }
+        }
+    }
+}
+
+/* Botón de Acción */
+.btn-save-admin {
+    margin-top: 30px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+/* Responsividad */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+    }
+}
+
+/* ------------------------------------------------------------------- */
+/* NUEVO: ESTILOS PARA PESTAÑAS (TABS) PROFESIONALES                   */
+/* ------------------------------------------------------------------- */
+.tabs-wrapper {
+    max-width: 900px;
+    margin: 30px auto -1px; // Se pega a la tabla
+    display: flex;
+    gap: 8px;
+    padding: 0 10px;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    background: #f1f5f9;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 12px 12px 0 0;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+
+    &:hover {
+        background: #e2e8f0;
+        color: #1e293b;
+    }
+
+    &.active {
+        background: #ffffff;
+        color: #3498db;
+        border-top: 3px solid #3498db;
+        border-bottom: 2px solid #ffffff; // Crea efecto de continuidad con la tabla
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+    }
+}
+
+/* ------------------------------------------------------------------- */
+/* NUEVO: CONTENEDOR DE LA TABLA Y GESTIÓN                             */
+/* ------------------------------------------------------------------- */
+.lista-gestion {
+    // CIRUGÍA: Cambiamos de 900px a 100% para que use todo el ancho disponible
+    width: 100%;
+    max-width: 1250px; // Un ancho mucho más cómodo para tablas densas
+    margin: 0 auto 2rem;
+    background: #ffffff;
+    padding: 30px; // Un poco más de aire interno
+    border-radius: 0 12px 12px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); // Sombra un poco más profunda
+    border: 1px solid #e2e8f0;
+    box-sizing: border-box; // Asegura que el padding no desborde el ancho
+
+    h3 {
+        margin-bottom: 25px;
+        font-size: 1.3rem; // Un poco más grande para destacar
+        color: #2d3748;
+    }
+
+    // Mejora opcional para que la tabla sea interna y scrolleable si el monitor es muy pequeño
+    .table-container {
+        overflow-x: auto;
+        width: 100%;
+    }
+}
+
+/* ------------------------------------------------------------------- */
+/* NUEVO: PAGINACIÓN NATIVA                                            */
+/* ------------------------------------------------------------------- */
+.pagination-native {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+
+    .btn-page {
+        padding: 8px 18px;
+        background: #fff;
+        border: 1px solid #3498db;
+        color: #3498db;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover:not(:disabled) {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+        }
+
+        &:disabled {
+            border-color: #cbd5e0;
+            color: #cbd5e0;
+            cursor: not-allowed;
+        }
+    }
+
+    .page-info {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #475569;
+        background: #f1f5f9;
+        padding: 6px 15px;
+        border-radius: 20px;
+    }
+}
+
+/* Ajustes para los badges de materias dentro de la tabla */
+.subjects-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    .badge-subject {
+        font-size: 0.75rem;
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 1px solid #bae6fd;
+        white-space: nowrap;
+    }
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    margin: 40px auto;
+    max-width: 900px;
+}

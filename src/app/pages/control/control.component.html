@@ -1,0 +1,85 @@
+<div class="area-container">
+  <div class="area-header control-theme">
+    <div class="profile-header">
+      <div class="profile-photo-container" (click)="fileInput.click()" style="cursor: pointer;">
+
+        <img *ngIf="datosUsuario?.photo" [src]="datosUsuario.photo" alt="Foto de perfil" class="profile-photo-large"
+          title="Click para cambiar foto" />
+
+        <div *ngIf="!datosUsuario?.photo" class="avatar-large">
+          {{ $any(datosUsuario?.name || 'ST').toString().slice(0,2).toUpperCase() }}
+        </div>
+
+        <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*">
+      </div>
+
+      <div class="welcome-text">
+        <h1>Área de Control</h1>
+        <p>Bienvenido(a), <strong>{{ datosUsuario?.name }}</strong></p>
+        <span class="badge-semestre" *ngIf="datosUsuario?.semestre">Sesión activa: {{ datosUsuario?.semestre }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="area-content">
+    <div class="content-header">
+      <h2 class="main-title-live">
+        <i class="fas fa-chalkboard-teacher"></i> MIS CLASES DISPONIBLES
+      </h2>
+      <p class="area-focus-text">Estas materias corresponden a tu registro actual en el Área de Control.</p>
+    </div>
+
+    <div *ngIf="cargando" class="loading-state">
+      <div class="spinner"></div>
+      <p>Sincronizando con el servidor académico...</p>
+    </div>
+
+    <div class="cards-container" *ngIf="!cargando && materiasHabilitadas.length > 0">
+      <div class="live-card" *ngFor="let materia of materiasHabilitadas">
+        <div class="card-image-wrapper">
+          <div class="card-image-header">
+            <i class="fas fa-microchip"></i>
+            <div class="live-indicator">
+              <span class="dot"></span> EN VIVO
+            </div>
+          </div>
+          <div class="live-indicator" *ngIf="true">
+            <span class="dot"></span> EN VIVO
+          </div>
+        </div>
+
+        <div class="card-info">
+          <h4 class="card-subject">{{ materia.name }}</h4>
+          <p class="card-desc">Habilitada para el área de Control</p>
+
+          <div class="student-actions">
+            <button (click)="unirseALaClase(materia)" class="btn-join-live">
+              <i class="fas fa-play-circle"></i> Unirse ahora
+            </button>
+
+            <button (click)="verGrabaciones(materia)" class="btn-recordings">
+              <i class="fas fa-history"></i> Grabaciones
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!cargando && materiasHabilitadas.length === 0" class="no-data-card">
+      <i class="fas fa-exclamation-circle"></i>
+      <p>No tienes materias habilitadas para el semestre: <strong>{{ datosUsuario?.semestre || 'No asignado'
+          }}</strong>.</p>
+      <small>Contacta con el administrador del Área de Control si esto es un error.</small>
+    </div>
+  </div>
+
+  <div class="floating-footer">
+    <button (click)="goToTvDashboard()" class="btn-tv-large">
+      <i class="fas fa-tv"></i> DASHBOARD SMART TV
+    </button>
+
+    <button (click)="logout()" class="btn-logout-minimal">
+      <i class="fas fa-sign-out-alt"></i> Salir
+    </button>
+  </div>
+</div>

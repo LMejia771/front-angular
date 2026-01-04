@@ -1,0 +1,54 @@
+<div class="area-container">
+  <div class="area-header sistemas-theme">
+    <div class="profile-header">
+      <div class="profile-photo-container" (click)="fileInput.click()" style="cursor: pointer; position: relative;">
+        <img *ngIf="datosUsuario?.photo" [src]="datosUsuario.photo" alt="Perfil" class="profile-photo-large"
+          title="Click para cambiar foto" />
+        <div *ngIf="!datosUsuario?.photo" class="avatar-large">SI</div>
+
+        <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*">
+      </div>
+      <div class="welcome-text">
+        <h1>Área de Sistemas</h1>
+        <p>Bienvenido(a), <strong>{{ datosUsuario?.name }}</strong></p>
+        <span class="badge-semestre">Sesión: {{ datosUsuario?.semestre || 'Sistemas' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="area-content">
+    <div class="content-header">
+      <h2 class="main-title-live">Mis Materias de Sistemas</h2>
+    </div>
+
+    <div *ngIf="cargando" class="loading-state">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="cards-container" *ngIf="!cargando">
+      <div class="live-card" *ngFor="let materia of materiasHabilitadas">
+        <div class="card-image-wrapper">
+          <div class="live-indicator"><span class="dot"></span> EN VIVO</div>
+        </div>
+        <div class="card-info">
+          <h4 class="card-subject">{{ materia.name }}</h4>
+          <p class="card-desc">Área de Ingeniería de Sistemas</p>
+          <div class="student-actions">
+            <button (click)="unirseALaClase(materia)" class="btn-join-live">Iniciar Clase</button>
+            <button (click)="verGrabaciones(materia)" class="btn-recordings">Grabaciones</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-footer">
+    <button class="btn-dashboard-tv" (click)="goToTvDashboard()">
+      DASHBOARD SMART TV
+    </button>
+
+    <button class="btn-salir" (click)="logout()">
+      Salir
+    </button>
+  </div>
+</div>

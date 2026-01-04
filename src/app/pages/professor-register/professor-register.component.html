@@ -1,0 +1,72 @@
+<div class="register-container">
+    <div class="register-card">
+        <h2>Registro de Profesor</h2>
+        <p class="subtitle">Seleccione sus materias de cada área y semestre</p>
+
+        <div class="input-group"><input type="text" [(ngModel)]="form.name" placeholder="Nombre Completo"></div>
+        <div class="input-group"><input type="email" [(ngModel)]="form.email" placeholder="Correo Institucional"></div>
+        <div class="row">
+            <div class="half input-group"><input type="password" [(ngModel)]="form.password" placeholder="Contraseña">
+            </div>
+            <div class="half input-group"><input type="password" [(ngModel)]="form.password_confirmation"
+                    placeholder="Confirmar"></div>
+        </div>
+
+        <div class="row">
+            <div class="half input-group">
+                <select [(ngModel)]="form.area" (change)="onFiltroChange()">
+                    <option value="" disabled selected>Área Académica</option>
+                    <option *ngFor="let area of areas" [value]="area">{{area}}</option>
+                </select>
+            </div>
+            <div class="half input-group">
+                <select [(ngModel)]="form.semestre" (change)="onFiltroChange()">
+                    <option value="" disabled selected>Semestre</option>
+                    <option *ngFor="let s of [1,2,3,4,5,6,7,8,9,10]" [value]="s">Semestre {{s}}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="catalog-section" *ngIf="materiasDisponibles.length > 0">
+            <label class="section-label">Materias de {{form.area}} - Semestre {{form.semestre}}:</label>
+            <div class="subjects-grid">
+                <div *ngFor="let materia of materiasDisponibles" class="subject-card"
+                    [class.selected]="estaSeleccionada(materia.id)" (click)="toggleMateria(materia.id)">
+                    <span class="materia-name">{{ materia.name }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="materiasSeleccionadas.length > 0" class="ux-helper"
+            style="background: #e7f3ff; border-left: 4px solid #007bff; padding: 15px; margin: 20px 0; border-radius: 5px;">
+            <p style="margin: 0; color: #0056b3; font-size: 0.9rem;">
+                <strong>💡 Tip para Multiarea:</strong><br>
+                Ya tienes <b>{{ materiasSeleccionadas.length }}</b> materias. Puedes cambiar el área arriba para sumar
+                materias de otra carrera.
+            </p>
+        </div>
+
+        <div class="final-step" style="border-top: 2px solid #eee; margin-top: 30px; padding-top: 20px;">
+            <h5 style="text-align: center;">Finalizar Registro</h5>
+
+            <div class="photo-section" style="text-align: center; margin-bottom: 20px;">
+                <div class="profile-circle"
+                    style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid #007bff; margin: 0 auto 15px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8f9fa;">
+                    <img *ngIf="photoPreview" [src]="photoPreview"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                    <span *ngIf="!photoPreview" style="font-size: 0.7rem; color: #999;">FOTO</span>
+                </div>
+                <input type="file" (change)="onFileSelected($event)" accept="image/*" style="font-size: 0.8rem;">
+            </div>
+
+            <div class="action-buttons" style="display: flex; gap: 10px;">
+                <button type="button" (click)="cancelarRegistro()"
+                    style="flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #dc3545; color: #dc3545; background: #fff;">Cancelar</button>
+                <button (click)="register()" [disabled]="loading || materiasSeleccionadas.length === 0"
+                    style="flex: 2; padding: 12px; border-radius: 8px; background: #28a745; color: #fff; border: none; font-weight: bold;">
+                    {{ loading ? 'Enviando...' : 'Confirmar Registro Total' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

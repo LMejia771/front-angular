@@ -1,0 +1,246 @@
+/* 1. VARIABLES DE COLOR */
+$verde-institucional: #1a3a34;
+$verde-boton: #22c55e;
+$azul-oscuro: #2c3e50;
+$blanco: #ffffff;
+$gris-suave: #f8fafc;
+
+/* 2. CONTENEDOR PRINCIPAL */
+.area-container {
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. HEADER */
+.area-header.control-theme {
+  padding: 2.5rem 4rem;
+  background: linear-gradient(90deg, #1e293b 0%, $verde-institucional 100%);
+  color: $blanco;
+
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .profile-photo-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    background: white;
+
+    .profile-photo-large {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .welcome-text {
+    h1 {
+      font-size: 2.2rem;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    p {
+      margin: 5px 0;
+      opacity: 0.9;
+    }
+
+    .badge-semestre {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+  }
+}
+
+/* 4. ÁREA DE CONTENIDO (FONDO VERDE INSTITUCIONAL) */
+.area-content {
+  flex-grow: 1;
+  background-color: $verde-institucional;
+  padding: 3rem 4rem;
+
+  .content-header {
+    margin-bottom: 2.5rem;
+
+    .main-title-live {
+      color: $blanco;
+      font-size: 2rem;
+      font-weight: 700;
+      border-left: 5px solid $verde-boton;
+      padding-left: 15px;
+      text-transform: uppercase;
+    }
+
+    .area-focus-text {
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 10px;
+    }
+  }
+}
+
+/* 5. TARJETAS CON DIFUMINADO VERDE */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.live-card {
+  background: $blanco;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .card-image-wrapper {
+    height: 130px;
+    /* DIFUMINADO VERDE: De oscuro a un tono más vibrante */
+    background: linear-gradient(135deg, #1a3a34 0%, #245047 50%, #2d6358 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .live-indicator {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(239, 68, 68, 0.9);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+    }
+  }
+
+  .card-info {
+    padding: 1.5rem;
+    text-align: center;
+
+    .card-subject {
+      color: $verde-institucional;
+      font-size: 1.4rem;
+      font-weight: 900;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .card-desc {
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+
+/* 6. BOTONES */
+.student-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s;
+  }
+
+  .btn-join-live {
+    background-color: $verde-boton;
+    color: white;
+
+    &:hover {
+      background-color: #16a34a;
+    }
+  }
+
+  .btn-recordings {
+    background-color: #334155;
+    color: white;
+
+    &:hover {
+      background-color: #1e293b;
+    }
+  }
+}
+
+/* 7. FOOTER */
+.floating-footer {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+
+  .btn-tv-large {
+    background: #b91c1c;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+  }
+
+  .btn-logout-minimal {
+    background: #1e293b;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

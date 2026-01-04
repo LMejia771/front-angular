@@ -1,0 +1,92 @@
+import { Component, OnInit, OnDestroy } from '@angular/core'; // ← AÑADIDO OnDestroy
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { LaravelApiService } from '../../services/laravel-api.service';
+import { AuthService } from '../../services/auth.service'; // ← AÑADIDO
+import { Subscription } from 'rxjs'; // ← AÑADIDO
+
+@Component({
+  selector: 'app-materias',
+  standalone: true,
+  imports: [CommonModule, FormsModule], // ← AÑADIDO FormsModule AQUÍ
+  templateUrl: './materias.component.html',
+  styleUrls: ['./materias.component.scss']
+})
+export class MateriasComponent implements OnInit {
+  allSubjects: any[] = [];
+  showForm = false;
+  isEditing = false;
+
+  currentUser: any = null; // ← Variable para el usuario logueado
+  private userSub: Subscription | undefined;
+
+  // ← AÑADIDA LA VARIABLE QUE FALTABA
+  currentSubject = {
+    id: 0,
+    name: '',
+    description: '',
+    area: '',
+    semestre: ''
+  };
+
+  constructor(
+    private api: LaravelApiService,
+    private authService: AuthService  // ← Asegúrate de inyectar AuthService
+  ) { }
+
+  ngOnInit(): void {
+    this.userSub = this.authService.currentUser$.subscribe(user => {
+      this.currentUser = user;
+    });
+    this.loadSubjects();
+  }
+
+  ngOnDestroy(): void {
+    this.userSub?.unsubscribe(); // ← PREVIENE MEMORY LEAKS
+  }
+
+  loadSubjects() {
+    this.api.getSubjects().subscribe({
+      next: (res) => {
+        this.allSubjects = res.data || [];
+      },
+      error: (err) => console.error(err)
+    });
+  }
+
+  saveSubject() {
+    if (this.isEditing) {
+      // Lógica para actualizar
+      alert('Materia actualizada (próximamente)');
+    } else {
+      // Lógica para crear
+      this.api.createSubject(this.currentSubject).subscribe({
+        next: () => {
+          alert('Materia creada');
+          this.loadSubjects();
+        }
+      });
+    }
+    this.cancelForm();
+  }
+
+  editSubject(subject: any) {
+    this.currentSubject = { ...subject };
+    this.isEditing = true;
+    this.showForm = true;
+  }
+
+  cancelForm() {
+    this.showForm = false;
+    this.isEditing = false;
+    this.currentSubject = { id: 0, name: '', description: '', area: '', semestre: '' };
+  }
+
+  deleteSubject(id: number) {
+    if (confirm('¿Eliminar esta materia?')) {
+      this.api.deleteSubject(id).subscribe({
+        next: () => this.loadSubjects()
+      });
+    }
+  }
+}

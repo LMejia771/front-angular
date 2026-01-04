@@ -1,0 +1,122 @@
+<div class="admin-panel">
+    <h2>
+        <i class="icon-settings"></i>
+        {{ editandoId ? '✏️ Editando Semestre' : '🛠️ Configuración Académica' }}
+    </h2>
+    <p>Carga o corrige los 10 semestres de cada área para habilitar la selección de materias.</p>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="semestreName">Nombre del Semestre:</label>
+            <input type="text" id="semestreName" [(ngModel)]="nuevoSemestre.name" placeholder="Ej: Primer Semestre"
+                name="semestreName">
+        </div>
+
+        <div class="form-group">
+            <label for="areaSelect">Área Académica:</label>
+            <select id="areaSelect" [(ngModel)]="nuevoSemestre.area" name="areaSelect"
+                (change)="cambiarArea(nuevoSemestre.area)">
+                <option value="">-- Seleccionar Área --</option>
+                <option value="Control">Control</option>
+                <option value="Sistemas">Sistemas</option>
+                <option value="Telecomunicaciones">Telecomunicaciones</option>
+            </select>
+        </div>
+    </div>
+
+    <label style="font-weight: 600; margin-bottom: 10px; display: block;">
+        Ingresar las 6 materias obligatorias:
+    </label>
+
+    <div class="subjects-grid">
+        <div *ngFor="let m of materiasParaCargar; let i = index; trackBy: trackByFn" class="subject-input-wrapper">
+            <input type="text" [(ngModel)]="materiasParaCargar[i]" [name]="'materia' + i" [id]="'materia' + i"
+                [placeholder]="'Materia ' + (i+1)">
+        </div>
+    </div>
+
+    <div class="admin-actions" style="display: flex; gap: 10px; margin-top: 20px;">
+        <button class="btn-save-admin" (click)="ejecutarCargaManual()"
+            [style.background]="editandoId ? '#2980b9' : '#27ae60'"
+            style="flex: 1; padding: 12px; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+            <span>{{ editandoId ? '🆙 Actualizar y luego presiona F5' : '💾 Guardar Nuevo Semestre' }}</span>
+        </button>
+
+        <button *ngIf="editandoId" (click)="cancelarEdicion()"
+            style="background: #95a5a6; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+            ✖️ Cancelar
+        </button>
+    </div>
+</div>
+
+<hr class="separator">
+
+<div class="tabs-wrapper" style="margin-top: 30px; display: flex; gap: 5px; width: 100%; overflow-x: auto;">
+    <button *ngFor="let area of ['Control', 'Sistemas', 'Telecomunicaciones']" (click)="setTab(area)"
+        [style.background]="areaSeleccionada === area ? 'white' : '#f1f1f1'"
+        [style.border-top]="areaSeleccionada === area ? '3px solid #3498db' : '1px solid #ddd'"
+        [style.color]="areaSeleccionada === area ? '#3498db' : '#666'"
+        style="padding: 12px 25px; border: 1px solid #ddd; border-bottom: none; border-radius: 8px 8px 0 0; cursor: pointer; font-weight: bold; transition: 0.3s; white-space: nowrap;">
+        Área {{ area }} ({{ getTotalPorArea(area) }})
+    </button>
+</div>
+
+<div class="lista-gestion" *ngIf="semestresPorArea && semestresPorArea.length > 0"
+    style="background: white; border: 1px solid #ddd; border-radius: 0 12px 12px 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); width: 100%; box-sizing: border-box;">
+
+    <h3
+        style="color: #2c3e50; border-left: 5px solid #3498db; padding-left: 15px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.25rem;">📋 Semestres Registrados en {{ areaSeleccionada }} ({{ semestresPorArea.length
+            }})</span>
+    </h3>
+
+    <div style="overflow-x: auto; width: 100%;">
+        <table style="width: 100%; border-collapse: collapse; min-width: 1000px;">
+            <thead>
+                <tr style="background: #34495e; color: white;">
+                    <th style="padding: 18px; text-align: left; border-radius: 8px 0 0 0; width: 15%;">Semestre</th>
+                    <th style="padding: 18px; text-align: left; width: 15%;">Área</th>
+                    <th style="padding: 18px; text-align: left; width: 50%;">Materias Cargadas</th>
+                    <th style="padding: 18px; text-align: center; border-radius: 0 8px 0 0; width: 20%;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let sem of semestresPaginados" style="border-bottom: 1px solid #f1f1f1;">
+                    <td style="padding: 18px; font-weight: 700; color: #2c3e50; font-size: 1rem;">{{ sem.name }}</td>
+                    <td style="padding: 18px;">
+                        <span
+                            style="background: #f1f2f6; color: #57606f; padding: 6px 12px; border-radius: 20px; font-size: 0.9em; border: 1px solid #dfe4ea;">
+                            {{ sem.area }}
+                        </span>
+                    </td>
+                    <td style="padding: 18px;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span *ngFor="let subject of sem.subjects"
+                                style="font-size: 0.8em; background: #e3f2fd; color: #0077cc; padding: 4px 12px; border-radius: 6px; border: 1px solid #bbdefb; font-weight: 600;">
+                                {{ subject.name }}
+                            </span>
+                        </div>
+                    </td>
+                    <td style="padding: 18px; text-align: center; white-space: nowrap;">
+                        <button (click)="prepararEdicion(sem)"
+                            style="background: #3498db; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; margin-right: 10px; font-weight: bold;">
+                            ✏️ Editar
+                        </button>
+                        <button (click)="borrarSemestre(sem.id, sem.name)"
+                            style="background: #e74c3c; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                            🗑️ Borrar
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="totalPaginas > 1"
+        style="margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 15px;">
+        <button [disabled]="p === 1" (click)="p = p - 1" class="page-nav-btn">Anterior</button>
+        <span style="font-weight: bold; padding: 8px 15px; background: #f8f9fa; border-radius: 10px;">{{ p }} de {{
+            totalPaginas }}</span>
+        <button [disabled]="p === totalPaginas" (click)="p = p + 1" class="page-nav-btn">Siguiente</button>
+    </div>
+</div>

@@ -1,0 +1,7 @@
+<div class="upload-container">
+    <h1>Subir Documento</h1>
+    <input type="file" (change)="onFileSelected($event)" accept="application/pdf" />
+    <input [(ngModel)]="materiaId" placeholder="ID de Materia" required />
+    <button (click)="upload()">Subir PDF</button>
+    <p *ngIf="error" class="error">{{ error }}</p>
+</div>

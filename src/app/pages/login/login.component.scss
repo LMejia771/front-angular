@@ -1,0 +1,228 @@
+/* 1. VARIABLES INSTITUCIONALES */
+$rojo-institucional: #A31D1D;
+$borde-oscuro: #2C3E50;
+$blanco: #ffffff;
+
+/* 2. FONDO Y ESCUDOS (SIN CAMBIOS) */
+.login-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(rgba(74, 129, 99, 0.9), rgba(60, 110, 85, 0.85)),
+    url('/assets/images/ciudad.jpg') center/cover no-repeat;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 280px;
+    /* Tamaño reducido de escudos */
+    height: 380px;
+    background: url('/assets/images/escudo.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.12;
+    z-index: 1;
+  }
+
+  &::before {
+    left: 1%;
+  }
+
+  &::after {
+    right: 1%;
+  }
+}
+
+/* 3. LOGO CIRCULAR (MÁS PEQUEÑO) */
+.logo-corner {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  width: 105px;
+  /* Tamaño ideal para que no sea ni muy grande ni muy chico */
+  height: 105px;
+  background: $blanco;
+  border-radius: 50%;
+  /* Hace el contenedor un círculo perfecto */
+  border: 4px solid $rojo-institucional;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ESTA LÍNEA ES LA CLAVE: Recorta la imagen para que no se salga del círculo */
+  overflow: hidden;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  /* Sombra para darle relieve */
+
+  .logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/* 4. TARJETA DE LOGIN (REDUCCIÓN DE LARGO Y ANCHO) */
+.login-card {
+  position: relative;
+  z-index: 2;
+  background: $blanco;
+  padding: 1.8rem 2rem;
+  /* Padding reducido para acortar el largo */
+  border-radius: 40px;
+  width: 95%;
+  max-width: 650px;
+  /* Ancho reducido para que no se salga de la hoja [cite: 2025-12-01] */
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-top: 10px solid $rojo-institucional;
+
+  .title {
+    font-size: 1.8rem;
+    /* Fuente ajustada */
+    font-weight: 900;
+    color: $rojo-institucional;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+}
+
+/* 5. FORMULARIO: BLOQUES COMPACTOS */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  /* Espacio reducido entre bloques para acortar el largo [cite: 2025-12-01] */
+  width: 100%;
+  align-items: center;
+
+  .input {
+    width: 100%;
+    max-width: 420px;
+    /* Bloques más estrechos para mejor estética */
+    padding: 0.9rem;
+    /* Menos padding interno */
+    border: 2px solid $borde-oscuro;
+    border-radius: 12px;
+    font-size: 1rem;
+    box-sizing: border-box;
+
+    &:focus {
+      border-color: $rojo-institucional;
+      outline: none;
+    }
+  }
+
+  button {
+    width: 50%;
+    max-width: 250px;
+    padding: 0.8rem;
+    margin-top: 0.5rem;
+    border: 2px solid $borde-oscuro;
+    border-radius: 10px;
+    font-weight: 850;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: $rojo-institucional;
+      color: white;
+      border-color: $rojo-institucional;
+    }
+  }
+}
+
+/* 6. ENLACES INFERIORES (PROPORCIONALES) */
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.2rem auto 0;
+  width: 100%;
+  max-width: 420px;
+
+  .link {
+    flex: 1;
+    padding: 0.6rem;
+    border: 2px solid $borde-oscuro;
+    border-radius: 10px;
+    color: $rojo-institucional;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      background: $rojo-institucional;
+      color: white;
+      border-color: $rojo-institucional;
+    }
+  }
+}
+
+/* 7. ESTILOS REGISTRO Y RECUPERACIÓN (COMPACTOS) */
+.form-title {
+  font-size: 1.2rem;
+  color: $borde-oscuro;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid $rojo-institucional;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+.photo-upload {
+  width: 100%;
+  max-width: 420px;
+  margin: 0.5rem auto;
+  padding: 0.8rem;
+  border: 2px dashed $borde-oscuro;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+
+  .photo-preview {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid $rojo-institucional;
+  }
+}
+
+.back-link {
+  margin-top: 1.2rem;
+
+  .link {
+    padding: 0.5rem 1rem;
+    border: 2px solid $borde-oscuro;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $borde-oscuro;
+    text-decoration: none;
+
+    &:hover {
+      color: $rojo-institucional;
+      border-color: $rojo-institucional;
+    }
+  }
+}

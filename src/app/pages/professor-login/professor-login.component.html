@@ -1,0 +1,40 @@
+<div class="register-container">
+    <div class="register-card">
+        <h2>Acceso para Profesores</h2>
+        <p class="subtitle">Ingrese sus credenciales para gestionar sus materias</p>
+
+        <form (ngSubmit)="login()">
+            <div class="input-group">
+                <label class="section-label">Correo Institucional</label>
+                <input [(ngModel)]="form.email" name="email" placeholder="ejemplo@correo.com" type="email" required />
+            </div>
+
+            <div class="input-group">
+                <label class="section-label">Contraseña</label>
+                <input [(ngModel)]="form.password" name="password" placeholder="••••••••" type="password" required />
+            </div>
+
+            <p *ngIf="error" class="error-msg"
+                style="color: #dc3545; text-align: center; font-weight: bold; margin-bottom: 15px;">
+                {{ error }}
+            </p>
+
+            <div class="action-buttons">
+                <button type="submit" class="btn-register" [disabled]="loading">
+                    {{ loading ? 'Iniciando sesión...' : 'Entrar al Panel' }}
+                </button>
+            </div>
+        </form>
+
+        <div class="login-footer" style="margin-top: 25px; text-align: center;">
+            <p style="font-size: 0.9rem; color: #666;">
+                ¿Aún no tienes cuenta?
+                <a routerLink="/professor-register"
+                    style="color: #28a745; cursor: pointer; font-weight: bold; text-decoration: none;">
+                    Regístrate aquí
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>

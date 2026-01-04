@@ -1,0 +1,864 @@
+.users-master {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.header-content h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #333;
+}
+
+.welcome {
+  margin: 0.5rem 0 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------------- */
+/* 2. BOTONES DE ACCIÓN GENERALES */
+/* ------------------------------------------------------------------- */
+.btn-logout {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-logout:hover {
+  background: #c82333;
+}
+
+.create-btn-container {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.btn-create {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-create:hover {
+  background-color: #218838;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: flex-end;
+  /* Alinea los botones de guardar/cancelar a la derecha */
+}
+
+.btn-save {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+.btn-save:hover {
+  background-color: #0056b3;
+}
+
+.btn-save:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+.btn-cancel:hover {
+  background-color: #5a6268;
+}
+
+/* ------------------------------------------------------------------- */
+/* 3. TARJETAS Y FORMULARIOS */
+/* ------------------------------------------------------------------- */
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.form-card {
+  border-left: 5px solid #007bff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.loading {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.error-modal {
+  color: #dc3545;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+/* ------------------------------------------------------------------- */
+/* 4. TABLA Y LISTADO */
+/* ------------------------------------------------------------------- */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  min-width: 700px;
+  // Para responsividad en móviles */
+  //* Permite que la tabla crezca según el contenido si es necesario */
+
+}
+
+.card:has(.users-table) {
+  overflow-x: auto;
+  /* Permite scroll horizontal en la tabla si es muy ancha */
+}
+
+.users-table th,
+.users-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.users-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.users-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Estilos de Insignias (Badges) */
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  display: inline-block;
+}
+
+.badge.admin {
+  background: #d4edda;
+  color: #155724;
+  font-weight: 600;
+}
+
+.badge.user {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+.badge-area {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Botones de acción en la tabla */
+.btn-edit,
+.btn-delete,
+.btn-password {
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-right: 5px;
+  transition: background 0.2s;
+}
+
+.btn-edit {
+  background: #ffc107;
+  /* Amarillo */
+  color: #212529;
+}
+
+.btn-edit:hover {
+  background: #e0a800;
+}
+
+.btn-delete {
+  background: #dc3545;
+  /* Rojo */
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+}
+
+.btn-password {
+  background: #17a2b8;
+  /* Turquesa/Azul */
+  color: white;
+}
+
+.btn-password:hover {
+  background: #138496;
+}
+
+/* Foto de Perfil */
+.user-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.no-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ccc;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+
+/* ------------------------------------------------------------------- */
+/* 5. FOTO Y SUBIDA (Basado en tus estilos creativos) */
+/* ------------------------------------------------------------------- */
+.label-photo {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.file-upload {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.file-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.file-label {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.file-label:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+.photo-preview-container {
+  margin-top: 1rem;
+}
+
+.photo-preview {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #667eea;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  margin-top: 10px;
+}
+
+/* ------------------------------------------------------------------- */
+/* 6. PAGINACIÓN */
+/* ------------------------------------------------------------------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+.btn-page {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  font-weight: 500;
+  color: #333;
+}
+
+.btn-page:hover:not(:disabled):not(.active) {
+  background-color: #f0f0f0;
+  border-color: #aaa;
+}
+
+.btn-page:disabled {
+  background: #f5f5f5;
+  color: #aaa;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.btn-page.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+  pointer-events: none;
+}
+
+.disabled-separator {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background-color: #f7f7f7;
+  color: #888;
+  cursor: default;
+}
+
+.page-info {
+  margin-left: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------------- */
+/* 7. MODAL (CAMBIO DE CONTRASEÑA) */
+/* ------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 400px;
+  text-align: left;
+}
+
+.modal-content h4 {
+  margin-top: 0;
+  color: #007bff;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.modal .actions {
+  justify-content: flex-start;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------- */
+/* MEDIA QUERIES (RESPONSIVE) */
+/* ------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .users-master {
+    padding: 10px;
+  }
+
+  .users-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-logout {
+    margin-top: 10px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination {
+    justify-content: space-between;
+  }
+
+  .page-info {
+    margin-left: 0;
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.photo-cell {
+  text-align: center;
+}
+
+.user-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #DC143C;
+}
+
+.avatar-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #DC143C;
+  color: white;
+  font-weight: bold;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* FOTO EN EL HEADER */
+.profile-photo-header {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.profile-photo-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #DC143C;
+  box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4);
+}
+
+.avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #DC143C;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4);
+}
+
+/* ====== BOTONES ÉPICOS – FUNCIONAN EN ANGULAR 19 ====== */
+.subject-actions button {
+  padding: 0.8rem 1.8rem !important;
+  border: none !important;
+  border-radius: 50px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  transition: all 0.4s ease !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+  font-size: 1rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.subject-actions button:nth-child(1) {
+  /* Ver en Vivo */
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+  color: white !important;
+}
+
+.subject-actions button:nth-child(1):hover {
+  background: linear-gradient(135deg, #218838, #1da88a) !important;
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 0 12px 30px rgba(40, 167, 69, 0.6) !important;
+}
+
+.subject-actions button:nth-child(2) {
+  /* Grabaciones */
+  background: linear-gradient(135deg, #007bff, #00c0ef) !important;
+  color: white !important;
+}
+
+.subject-actions button:nth-child(2):hover {
+  background: linear-gradient(135deg, #0069d9, #00a1c9) !important;
+  transform: translateY(-4px) scale(1.05) !important;
+  box-shadow: 0 12px 30px rgba(0, 123, 255, 0.6) !important;
+}
+
+.subjects-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.badge-subject {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  border: 1px solid #bbdefb;
+  white-space: nowrap;
+}
+
+.no-subjects {
+  color: #999;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* --- CORRECCIÓN PARA LISTADO DE MATERIAS CON SCROLL --- */
+
+// 1. Contenedor principal de la lista (el que debe tener el scroll)
+.subjects-selection-wrapper {
+  max-height: 400px; // Evita que crezca infinitamente
+  overflow-y: auto; // Activa el scroll vertical
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  margin: 15px 0;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+
+  // Estilo del scrollbar para que se vea moderno
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 4px;
+  }
+}
+
+// 2. Encabezados de Semestre (Primer Semestre, etc.)
+.semester-group-header {
+  background-color: #007bff; // El azul de tus capturas
+  color: white;
+  padding: 10px 15px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  position: sticky; // Para que el título no se pierda al bajar
+  top: 0;
+  z-index: 2;
+}
+
+// 3. Encabezados de Área (Control, Sistemas, etc.)
+.area-group-header {
+  background-color: #f8f9fa;
+  color: #666;
+  padding: 5px 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #eee;
+}
+
+// 4. Item de Materia (Checkbox + Nombre)
+.subject-checkbox-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 30px;
+  border-bottom: 1px solid #f9f9f9;
+  transition: background 0.2s;
+
+  &:hover {
+    background-color: #f0f7ff;
+  }
+
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-right: 12px;
+    cursor: pointer;
+    accent-color: #007bff;
+  }
+
+  label {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 0; // Evita margen inferior de Bootstrap si lo usas
+  }
+}
+
+/* --- CORRECCIÓN DE SCROLL PARA EL MODAL DE EDICIÓN --- */
+
+.materias-selection-list {
+  /* Asegura que el contenedor tenga scroll suave */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #007bff #f1f1f1;
+
+  /* ESTO ES LO MÁS IMPORTANTE: */
+  /* Hace que el encabezado azul del semestre se quede fijo arriba al hacer scroll */
+  div[style*="background: #007bff"] {
+    position: sticky !important;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Hace que el encabezado gris del área también se quede fijo justo debajo del azul */
+  div[style*="background: #f8f9fa"] {
+    position: sticky !important;
+    top: 31px;
+    /* Ajuste basado en la altura del header azul */
+    z-index: 9;
+  }
+
+  /* Estilo personalizado del scrollbar para navegadores Webkit (Chrome/Edge) */
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 8px;
+    border: 2px solid #f1f1f1;
+  }
+}
+
+/* Evita que el modal de edición se vea apretado con la foto */
+.photo-upload {
+  margin-bottom: 20px;
+}
+
+/* Efecto hover para las materias (opcional, mejora la experiencia) */
+.materias-selection-list div[style*="border-bottom: 1px solid #f1f1f1"]:hover {
+  background-color: #f8fbff !important;
+}
+
+/* =================================================================== */
+/* 8. SOLUCIÓN MAESTRA: EQUILIBRIO TOTAL DE LA TABLA                   */
+/* =================================================================== */
+
+.users-table {
+  table-layout: fixed !important;
+  /* Control total sobre los anchos */
+  width: 100% !important;
+  min-width: 1250px !important;
+  /* Asegura espacio suficiente para todo */
+  border-collapse: collapse;
+}
+
+/* --- CONFIGURACIÓN DE COLUMNAS (PROPORCIÓN PERFECTA) --- */
+
+.users-table th:nth-child(1),
+.users-table td:nth-child(1) {
+  width: 75px;
+  text-align: center;
+}
+
+/* Foto */
+.users-table th:nth-child(2),
+.users-table td:nth-child(2) {
+  width: 45px;
+}
+
+/* ID */
+.users-table th:nth-child(3),
+.users-table td:nth-child(3) {
+  width: 170px;
+}
+
+/* Nombre */
+.users-table th:nth-child(4),
+.users-table td:nth-child(4) {
+  width: 210px;
+}
+
+/* Email */
+.users-table th:nth-child(5),
+.users-table td:nth-child(5) {
+  width: 125px;
+}
+
+/* ROL (Ancho para evitar saltos) */
+.users-table th:nth-child(6),
+.users-table td:nth-child(6) {
+  width: 110px;
+}
+
+/* Área */
+
+/* COLUMNA MATERIAS: La que más espacio necesita */
+.users-table th:nth-child(7),
+.users-table td:nth-child(7) {
+  width: auto !important;
+  min-width: 320px !important;
+}
+
+/* COLUMNA ACCIONES: Unificada para que no salten los botones */
+.users-table th:nth-child(8),
+.users-table td:nth-child(8) {
+  width: 195px !important;
+  text-align: right;
+}
+
+/* --- ESTILOS DE ELEMENTOS INTERNOS --- */
+
+/* Botones de acción compactos */
+.btn-edit,
+.btn-delete,
+.btn-password {
+  padding: 0.4rem 0.7rem !important;
+  font-size: 0.8rem !important;
+  margin-right: 3px !important;
+  margin-bottom: 3px !important;
+  /* Por si llegan a saltar, que no se peguen */
+  display: inline-block !important;
+}
+
+/* Evitar que el texto del ROL se rompa */
+.badge {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem !important;
+  padding: 4px 10px !important;
+}
+
+/* Contenedor de materias mejorado */
+.subjects-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  padding: 5px 0;
+}
+
+.badge-subject {
+  background: #e3f2fd !important;
+  color: #1976d2 !important;
+  padding: 3px 10px !important;
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
+  border: 1px solid #bbdefb !important;
+  white-space: nowrap !important;
+}
+
+/* Alineación vertical para que todo se vea nivelado */
+.users-table td {
+  vertical-align: middle !important;
+  padding: 12px 8px !important;
+}
